@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maikon Santos | Quality Assurance</title>
+<meta name="description" content="Maikon Santos's portfolio: quality inspection experience, now applied to software testing.">
+<link rel="icon" href="img/emblema.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="faixa"></div>
+<nav class="area">
+  <a class="marca" href="#"><img src="img/emblema.svg" alt="" width="32" height="32"> Maikon Santos <span>QA</span></a>
+  <div class="nav-links">
+    <a href="#sobre">About</a>
+    <a href="#experiencia">Experience</a>
+    <a href="#projetos">Projects</a>
+    <a href="#formacao">Education</a>
+    <a href="#contato">Contact</a>
+  </div>
+  <div class="dropdown-idioma">
+    <button type="button" class="botao-dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
+      <svg class="icone-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      </svg>
+      <span>EN</span>
+      <span class="seta" aria-hidden="true">▾</span>
+    </button>
+    <div class="menu-dropdown" role="menu">
+      <a href="en.html" lang="en" class="opcao ativo" role="menuitem">EN</a>
+      <a href="index.html" lang="pt-BR" class="opcao" role="menuitem">PT</a>
+      <a href="es.html" lang="es" class="opcao" role="menuitem">ES</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="area topo">
+    <div>
+      <p>Maikon Santos</p>
+      <h1>Aspiring QA with quality inspection experience</h1>
+      <p>From the production line to software testing.</p>
+      <a class="botao cheio" href="#projetos">View projects</a>
+      <a class="botao" href="#contato">Contact</a>
+    </div>
+    <img src="img/inspecao.svg" alt="Inspection clipboard with a magnifying glass" width="400" height="300">
+  </div>
+</header>
+
+<main class="area">
+
+  <section id="sobre">
+    <h2>About</h2>
+    <!-- When you have img/foto.jpg, remove the comment marks from the line below -->
+    <!-- <img class="foto" src="img/foto.jpg" alt="Maikon Santos"> -->
+    <p>I am a Quality Technician and have worked in manufacturing, doing product inspection and quality records. I am currently studying Computer Science at UNIMAX and want to bring this inspection mindset to Quality Assurance.</p>
+    <p>I chose QA because it combines what I already did, checking standards and recording defects, with what I am learning in programming.</p>
+  </section>
+
+  <section id="experiencia">
+    <h2>Experience</h2>
+    <h3>Toyota, 2026</h3>
+    <ul>
+      <li>Sealer application on the production line.</li>
+      <li>Vehicle inspection on the line.</li>
+    </ul>
+    <h3>Plastek, <span class="preencher">[TO FILL: period]</span></h3>
+    <ul>
+      <li>Operation of plastic parts molding machines.</li>
+      <li>Visual inspection and hourly sampling.</li>
+      <li>Control form records and torque wrench use.</li>
+    </ul>
+  </section>
+
+  <section id="projetos">
+    <h2>Projects and testing</h2>
+
+    <article class="ficha">
+  <h3>Eureca (Fluxo Vital)</h3>
+  <img class="print" src="img/fluxo-vital.png" alt="Tela inicial do site do FLuxo Vital">
+  <p>A team prototype, with a scale model and ESP32, to show waiting room occupancy at public health units.</p>
+  <p>
+    <a href="https://fluxo-vital-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Open project</a><br>
+    <a href="https://github.com/MaikonJhone/Eureca" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+  </p>
+  <dl>
+    <dt>My role</dt>
+    <dd>Front end and back end with JavaScript and Node.js</dd>
+    <dt>Web testing</dt>
+    <dd>Screens, buttons, fields and navigation on desktop and mobile. A simulator (simulador.js) emulated the ESP32, sending random data to the back end.</dd>
+    <dt>Team circuit testing</dt>
+    <dd>Sensors were first validated on a small prototype and retested after each new feature (regression testing).</dd>
+    <dt>What the team found</dt>
+    <dd>The 3D figures were not heavy enough to keep the pressure sensor activated. The logic was adapted so the sensor works as an on/off button.</dd>
+    <dt>Pending issue</dt>
+    <dd>On desktop, the fixed menu overlaps the content while scrolling.</dd>
+  </dl>
+  <span class="selo pendente">Needs fix</span>
+</article>
+
+    <article class="ficha">
+      <h3>M.A Máquinas website</h3>
+      <img class="print" src="img/ma-maquinas.jpeg" alt="Tela inicial do site da M.A Máquinas">
+      <p>Company website built with HTML, CSS and JavaScript. <a href="https://mamaquinas.maikonsantos.dev" target="_blank" rel="noopener noreferrer">Open website</a></p>
+      <dl>
+        <dt>Where I tested</dt>
+        <dd>Xiaomi Poco X7 Pro (Chrome), Samsung S23 (Chrome) and iPhone 14 (Safari)</dd>
+        <dt>What I tested</dt>
+        <dd>Loading, scrolling, logo, menu, quote popup, WhatsApp, call and email buttons, screen rotation and readability</dd>
+        <dt>What I found</dt>
+        <dd>All tests passed; no defects</dd>
+      </dl>
+      <span class="selo">Passed</span>
+    </article>
+
+    <article class="ficha">
+      <h3>HortFrut</h3>
+      <p>Online fruit and vegetable store built with Java, Spring Boot, Thymeleaf and MySQL.</p>
+      <span class="selo pendente">In development</span>
+    </article>
+
+    <!-- Replace each href below with the repository link -->
+    <article class="ficha">
+      <h3>Expense tracker</h3>
+      <p>A Python program that records daily or weekly expenses and adds up the total.</p>
+      <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+      <span class="selo pendente">To be tested</span>
+    </article>
+
+    <article class="ficha">
+      <h3>Shift system</h3>
+      <p>Python project. <span class="preencher">[TO FILL: what it does]</span></p>
+      <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+      <span class="selo pendente">To be tested</span>
+    </article>
+
+    <article class="ficha">
+      <h3>Doceira</h3>
+      <p>HTML project. <span class="preencher">[TO FILL: what it does]</span></p>
+      <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">View code on GitHub</a></p>
+      <span class="selo pendente">To be tested</span>
+    </article>
+  </section>
+
+  <section id="formacao">
+    <h2>Education</h2>
+    <ul>
+      <li>Technical degree in Quality, SENAI (2021)</li>
+      <li>Computer Science, UNIMAX (in progress, expected graduation in 2029)</li>
+      <li>Programming studies: Java, Python, JavaScript and SQL.</li>
+    </ul>
+  </section>
+
+  <section id="contato">
+    <h2>Contact</h2>
+    <!-- WhatsApp: replace SEUNUMERO with area code + number, digits only -->
+    <a class="botao cheio" href="mailto:maikon.devops@gmail.com">Email</a>
+    <a class="botao" href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="botao" href="https://www.linkedin.com/in/maikonsantos-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="botao" href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </section>
+
+</main>
+<div class="faixa"></div>
+
+<script>
+  const dropdown = document.querySelector('.dropdown-idioma');
+  if (dropdown) {
+    const botao = dropdown.querySelector('.botao-dropdown');
+    botao.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const aberto = dropdown.classList.toggle('aberto');
+      botao.setAttribute('aria-expanded', String(aberto));
+    });
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('aberto');
+        botao.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maikon Santos | Quality Assurance</title>
+<meta name="description" content="Portfólio de Maikon Santos: experiência em inspeção de qualidade, agora aplicada ao teste de software.">
+<link rel="icon" href="img/emblema.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Para preencher: procure por class="preencher", troque o texto e apague o <span>. -->
+<div class="faixa"></div>
+<nav class="area">
+  <a class="marca" href="#"><img src="img/emblema.svg" alt="" width="32" height="32"> Maikon Santos <span>QA</span></a>
+  <div class="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <div class="dropdown-idioma">
+    <button type="button" class="botao-dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Selecionar idioma">
+      <svg class="icone-globo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+      </svg>
+      <span>PT</span>
+      <span class="seta" aria-hidden="true">▾</span>
+    </button>
+    <div class="menu-dropdown" role="menu">
+      <a href="en.html" lang="en" class="opcao" role="menuitem">EN</a>
+      <a href="index.html" lang="pt-BR" class="opcao ativo" role="menuitem">PT</a>
+      <a href="es.html" lang="es" class="opcao" role="menuitem">ES</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="area topo">
+    <div>
+      <p>Maikon Santos</p>
+      <h1>QA em formação, com experiência em inspeção de qualidade</h1>
+      <p>Da linha de produção para o teste de software.</p>
+      <a class="botao cheio" href="#projetos">Ver projetos</a>
+      <a class="botao" href="#contato">Contato</a>
+    </div>
+    <img src="img/inspecao.svg" alt="Prancheta de inspeção com lupa" width="400" height="300">
+  </div>
+</header>
+
+<main class="area">
+
+  <section id="sobre">
+    <h2>Sobre</h2>
+    <!-- Quando tiver a foto em img/foto.jpg, tire as marcas de comentário da linha abaixo -->
+    <!-- <img class="foto" src="img/foto.jpg" alt="Maikon Santos"> -->
+    <p>Sou Técnico em Qualidade e trabalhei na produção, com inspeção de produtos e registros de qualidade. Hoje curso Ciência da Computação na UNIMAX e quero usar esse olhar de inspeção em Quality Assurance.</p>
+    <p>Escolhi QA porque une o que eu já fazia, conferir padrões e registrar falhas, com o que estou aprendendo em programação.</p>
+  </section>
+
+  <section id="experiencia">
+    <h2>Experiência</h2>
+    <h3>Toyota, 2026</h3>
+    <ul>
+      <li>Aplicação de vedação (sealer) na linha de produção.</li>
+      <li>Inspeção de veículos na linha.</li>
+    </ul>
+    <h3>Plastek, <span class="preencher">[PREENCHER: período]</span></h3>
+    <ul>
+      <li>Operação de máquinas de peças plásticas.</li>
+      <li>Inspeção visual e amostras de hora em hora.</li>
+      <li>Registro em formulário de controle e uso de torquímetro.</li>
+    </ul>
+  </section>
+
+  <section id="projetos">
+    <h2>Projetos e testes</h2>
+
+    <article class="ficha">
+  <h3>Eureca (Fluxo Vital)</h3>
+  <img class="print" src="img/fluxo-vital.png" alt="Tela inicial do site do FLuxo Vital">
+  <p>Protótipo feito em grupo, com maquete e ESP32, para mostrar a lotação de salas de espera em UBSs e UPAs.</p>
+  <p>
+    <a href="https://fluxo-vital-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir o projeto</a><br>
+    <a href="https://github.com/MaikonJhone/Eureca" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a>
+  </p>
+  <dl>
+    <dt>Minha parte</dt>
+    <dd>Front-end e back-end com JavaScript e Node.js</dd>
+    <dt>Testes na web</dt>
+    <dd>Telas, botões, campos e navegação no computador e no celular. Um simulador (simulador.js) emulou o ESP32, enviando dados aleatórios ao back-end.</dd>
+    <dt>Testes do grupo no circuito</dt>
+    <dd>Sensores validados primeiro em um protótipo pequeno e testados de novo a cada função adicionada (regressão).</dd>
+    <dt>O que o grupo encontrou</dt>
+    <dd>Os bonecos 3D não tinham peso para manter o sensor de pressão acionado. A lógica foi adaptada para o sensor funcionar como botão liga/desliga.</dd>
+    <dt>Pendência</dt>
+    <dd>No computador, o menu fixo se sobrepõe ao conteúdo durante a rolagem.</dd>
+  </dl>
+  <span class="selo pendente">Em ajuste</span>
+</article>
+
+    <article class="ficha">
+      <h3>Site da M.A Máquinas</h3>
+      <img class="print" src="img/ma-maquinas.jpeg" alt="Tela inicial do site da M.A Máquinas">
+      <p>Site institucional em HTML, CSS e JavaScript. <a href="https://mamaquinas.maikonsantos.dev" target="_blank" rel="noopener noreferrer">Abrir o site</a></p>
+      <dl>
+        <dt>Onde testei</dt>
+        <dd>Xiaomi Poco X7 Pro (Chrome), Samsung S23 (Chrome) e iPhone 14 (Safari)</dd>
+        <dt>O que testei</dt>
+        <dd>Carregamento, rolagem, logo, menu, popup de orçamento, botões de WhatsApp, ligar e e-mail, rotação da tela e legibilidade</dd>
+        <dt>O que encontrei</dt>
+        <dd>Todos os testes foram aprovados; nenhuma falha</dd>
+      </dl>
+      <span class="selo">Aprovado</span>
+    </article>
+
+    <article class="ficha">
+      <h3>HortFrut</h3>
+      <p>Loja virtual de frutas e verduras com Java, Spring Boot, Thymeleaf e MySQL.</p>
+      <span class="selo pendente">Em desenvolvimento</span>
+    </article>
+
+    <!-- Nos três abaixo, troque o href pelo link de cada repositório -->
+    <article class="ficha">
+      <h3>Gestão de gastos</h3>
+      <p>Programa em Python que registra os gastos do dia ou da semana e soma o total.</p>
+      <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a></p>
+      <span class="selo pendente">A testar</span>
+    </article>
+
+    <article class="ficha">
+      <h3>Sistema de turno</h3>
+      <p>Projeto em Python. <span class="preencher">[PREENCHER: o que ele faz]</span></p>
+      <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a></p>
+      <span class="selo pendente">A testar</span>
+    </article>
+
+    <article class="ficha">
+      <h3>Doceira</h3>
+      <p>Projeto em HTML. <span class="preencher">[PREENCHER: o que ele faz]</span></p>
+      <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">Ver código no GitHub</a></p>
+      <span class="selo pendente">A testar</span>
+    </article>
+  </section>
+
+  <section id="formacao">
+    <h2>Formação</h2>
+    <ul>
+      <li>Técnico em Qualidade, SENAI (2021)</li>
+      <li>Ciência da Computação, UNIMAX (cursando, previsão de conclusão em 2029)</li>
+      <li>Estudos de programação: Java, Python, JavaScript e SQL.</li>
+    </ul>
+  </section>
+
+  <section id="contato">
+    <h2>Entre em contato</h2>
+    <p>Parcerias, colaboração e consultoria</p>
+    <!-- WhatsApp: troque SEUNUMERO por DDD + número, só dígitos -->
+    <a class="botao cheio" href="mailto:maikon.devops@gmail.com">E-mail</a>
+    <a class="botao" href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="botao" href="https://www.linkedin.com/in/maikonsantos-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="botao" href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </section>
+
+</main>
+<div class="faixa"></div>
+
+<script>
+  const dropdown = document.querySelector('.dropdown-idioma');
+  if (dropdown) {
+    const botao = dropdown.querySelector('.botao-dropdown');
+    botao.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const aberto = dropdown.classList.toggle('aberto');
+      botao.setAttribute('aria-expanded', String(aberto));
+    });
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('aberto');
+        botao.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+/* ========== CORES ========== */
+:root {
+  color-scheme: dark;
+  --fundo: #141518;
+  --placa: #1C1E22;
+  --texto: #F5F5F2;
+  --sub: #A9AEB5;
+  --amarelo: #F5C400;
+  --linha: #34373D;
+  --azul-foco: #8BB4F8;
+  --azul-ativo: #5D9CEC;
+}
+
+/* ========== BASE ========== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 17px/1.7 Barlow, Arial, sans-serif;
+}
+
+.area {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+img { max-width: 100%; height: auto; }
+
+a { color: var(--amarelo); }
+
+a:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
+/* ========== MENU ========== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  padding-top: 26px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a { color: var(--texto); text-decoration: none; white-space: nowrap; }
+nav a:hover { color: var(--amarelo); }
+
+.faixa { height: 5px; background: var(--amarelo); }
+
+/* ========== DROPDOWN DE IDIOMA ========== */
+.dropdown-idioma {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.botao-dropdown {
+  background: var(--placa);
+  color: var(--texto);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: 500 14px/1.2 Barlow, Arial, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icone-globo {
+  width: 16px;
+  height: 16px;
+  opacity: 0.85;
+}
+
+.seta {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.dropdown-idioma:hover .botao-dropdown,
+.dropdown-idioma.aberto .botao-dropdown,
+.botao-dropdown:focus-visible {
+  border-color: var(--azul-foco);
+  box-shadow: 0 0 0 2px rgba(139, 180, 248, 0.25);
+  outline: none;
+}
+
+.menu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 100%;
+  background: var(--placa);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  z-index: 100;
+}
+
+.dropdown-idioma:hover .menu-dropdown,
+.dropdown-idioma.aberto .menu-dropdown {
+  display: block;
+}
+
+.menu-dropdown .opcao {
+  display: block;
+  padding: 8px 16px;
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  transition: background 0.15s ease;
+}
+
+.menu-dropdown .opcao:hover:not(.ativo) {
+  background: #2A2E35;
+  color: var(--texto);
+}
+
+.menu-dropdown .opcao.ativo {
+  background: var(--azul-ativo);
+  color: #0F172A;
+}
+
+/* ========== TOPO ========== */
+header {
+  background-image:
+    linear-gradient(var(--linha) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linha) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+header .area {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  background: radial-gradient(circle, var(--fundo) 55%, transparent);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 48px;
+}
+
+.topo > div { flex: 1 1 440px; }
+
+.topo > img {
+  flex: 0 1 400px;
+  animation: flutuar 6s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  50% { transform: translateY(-14px); }
+}
+
+/* Nome grande */
+.topo > div > p:first-child {
+  margin: 0;
+  font: 700 clamp(3.5rem, 10vw, 7rem)/1 'Barlow Condensed', Arial, sans-serif;
+  color: var(--amarelo);
+}
+
+/* ========== TÍTULOS ========== */
+h1, h2, h3 {
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-top: 16px; }
+h2 { font-size: clamp(2.4rem, 5vw, 3.2rem); }
+h3 { font-size: 1.6rem; }
+
+section {
+  padding: 80px 0;
+  border-top: 1px solid var(--linha);
+}
+
+p, li { color: var(--sub); }
+li { margin-bottom: 8px; }
+li::marker { color: var(--amarelo); }
+
+/* ========== BOTÕES ========== */
+.botao {
+  display: inline-block;
+  padding: 13px 26px;
+  margin: 10px 10px 0 0;
+  border: 1px solid var(--linha);
+  border-radius: 4px;
+  color: var(--texto);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.botao:hover { border-color: var(--amarelo); }
+
+.cheio {
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+  color: var(--fundo);
+}
+
+/* ========== PROJETOS EM COLUNAS ========== */
+#projetos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+#projetos h2 { grid-column: 1 / -1; }
+
+.ficha {
+  background: var(--placa);
+  border: 1px solid var(--linha);
+  border-top: 3px solid var(--amarelo);
+  padding: 28px;
+}
+
+dl { margin: 0; }
+dt { font-weight: 700; margin-top: 14px; }
+
+dd {
+  margin: 0;
+  color: var(--sub);
+  border-bottom: 1px solid var(--linha);
+  padding-bottom: 12px;
+}
+
+.selo {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 4px 16px;
+  border: 3px solid var(--amarelo);
+  color: var(--amarelo);
+  font: 700 1.3rem 'Barlow Condensed', Arial, sans-serif;
+  transform: rotate(-3deg);
+}
+
+.selo.pendente {
+  border-style: dashed;
+  border-color: var(--sub);
+  color: var(--sub);
+}
+
+/* ========== FOTO E CAMPOS A PREENCHER ========== */
+.foto { width: 220px; border: 3px solid var(--amarelo); }
+
+.preencher {
+  color: var(--texto);
+  border: 1px dashed var(--amarelo);
+  padding: 0 6px;
+}
+
+/* ========== SEM ANIMAÇÃO PARA QUEM PREFERIR ========== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .topo > img { animation: none; }
+}
+
+/* ========== MENU FIXO ========== */
+nav.area {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  max-width: none;
+  padding: 18px max(24px, calc((100% - 1092px) / 2));
+  background: var(--fundo);
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+/* ========== NOME NO MENU ========== */
+nav .marca {
+  margin-right: auto;
+  font: 700 1.5rem 'Barlow Condensed', Arial, sans-serif;
+}
+
+nav .marca span {
+  margin-left: 6px;
+  padding: 0 8px;
+  border: 2px solid var(--amarelo);
+  color: var(--amarelo);
+  font-size: 1rem;
+}
+
+nav .marca img {
+  vertical-align: middle;
+  margin: 0 8px 4px 0;
+}
+
+/* ========== MENU DESLIZÁVEL NO CELULAR ========== */
+@media (max-width: 768px) {
+  nav.area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 12px;
+    padding: 12px 16px 0;
+  }
+
+  nav .marca {
+    order: 1;
+    margin-right: 0;
+    font-size: 1.25rem;
+  }
+
+  nav .marca span {
+    font-size: 0.85rem;
+    padding: 0 5px;
+  }
+
+  .dropdown-idioma {
+    order: 2;
+  }
+
+  .botao-dropdown {
+    padding: 5px 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--linha);
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 18px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-links a {
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+
+  section {
+    scroll-margin-top: 112px;
+  }
+}
+
+/* ========== PRINT DOS PROJETOS ========== */
+.print {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--linha);
+  margin-bottom: 16px;
+}
