@@ -13,7 +13,6 @@
 
 /* ========== BASE ========== */
 *, *::before, *::after { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -30,7 +29,6 @@ body {
 }
 
 img { max-width: 100%; height: auto; }
-
 a { color: var(--amarelo); }
 
 a:focus-visible {
@@ -38,15 +36,42 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* ========== MENU ========== */
-nav {
+/* ========== TÍTULOS E TEXTO ========== */
+h1, h2, h3 {
+  font-family: 'Barlow Condensed', Arial, sans-serif;
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-top: 16px; }
+h2 { font-size: clamp(2.4rem, 5vw, 3.2rem); }
+h3 { font-size: 1.6rem; }
+
+section {
+  padding: 80px 0;
+  border-top: 1px solid var(--linha);
+  scroll-margin-top: 80px;
+}
+
+p, li { color: var(--sub); }
+li { margin-bottom: 8px; }
+li::marker { color: var(--amarelo); }
+
+.faixa { height: 5px; background: var(--amarelo); }
+
+/* ========== MENU FIXO ========== */
+nav.area {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: 24px;
-  padding-top: 26px;
-  padding-bottom: 26px;
+  max-width: none;
+  padding: 18px max(24px, calc((100% - 1092px) / 2));
+  background: var(--fundo);
   border-bottom: 1px solid var(--linha);
 }
 
@@ -59,7 +84,23 @@ nav {
 nav a { color: var(--texto); text-decoration: none; white-space: nowrap; }
 nav a:hover { color: var(--amarelo); }
 
-.faixa { height: 5px; background: var(--amarelo); }
+nav .marca {
+  margin-right: auto;
+  font: 700 1.5rem 'Barlow Condensed', Arial, sans-serif;
+}
+
+nav .marca span {
+  margin-left: 6px;
+  padding: 0 8px;
+  border: 2px solid var(--amarelo);
+  color: var(--amarelo);
+  font-size: 1rem;
+}
+
+nav .marca img {
+  vertical-align: middle;
+  margin: 0 8px 4px 0;
+}
 
 /* ========== DROPDOWN DE IDIOMA ========== */
 .dropdown-idioma {
@@ -69,29 +110,21 @@ nav a:hover { color: var(--amarelo); }
 }
 
 .botao-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
   background: var(--placa);
   color: var(--texto);
   border: 1px solid var(--linha);
   border-radius: 6px;
-  padding: 6px 12px;
   font: 500 14px/1.2 Barlow, Arial, sans-serif;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.icone-globo {
-  width: 16px;
-  height: 16px;
-  opacity: 0.85;
-}
-
-.seta {
-  font-size: 10px;
-  opacity: 0.75;
-}
+.icone-globo { width: 16px; height: 16px; opacity: 0.85; }
+.seta { font-size: 10px; opacity: 0.75; }
 
 .dropdown-idioma:hover .botao-dropdown,
 .dropdown-idioma.aberto .botao-dropdown,
@@ -106,29 +139,25 @@ nav a:hover { color: var(--amarelo); }
   position: absolute;
   top: 100%;
   right: 0;
+  z-index: 100;
   min-width: 100%;
+  overflow: hidden;
   background: var(--placa);
   border: 1px solid var(--linha);
   border-radius: 6px;
-  overflow: hidden;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-  z-index: 100;
 }
 
 .dropdown-idioma:hover .menu-dropdown,
-.dropdown-idioma.aberto .menu-dropdown {
-  display: block;
-}
+.dropdown-idioma.aberto .menu-dropdown { display: block; }
 
 .menu-dropdown .opcao {
   display: block;
   padding: 8px 16px;
-  color: var(--texto);
-  text-decoration: none;
   font-size: 13px;
   font-weight: 700;
   text-align: center;
-  transition: background 0.15s ease;
+  transition: background 0.15s;
 }
 
 .menu-dropdown .opcao:hover:not(.ativo) {
@@ -173,32 +202,33 @@ header .area {
   50% { transform: translateY(-14px); }
 }
 
-/* Nome grande */
 .topo > div > p:first-child {
   margin: 0;
   font: 700 clamp(3.5rem, 10vw, 7rem)/1 'Barlow Condensed', Arial, sans-serif;
   color: var(--amarelo);
 }
 
-/* ========== TÍTULOS ========== */
-h1, h2, h3 {
-  font-family: 'Barlow Condensed', Arial, sans-serif;
-  line-height: 1.1;
-  margin: 0 0 16px;
+/* ========== SOBRE E FOTO ========== */
+.foto {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: 3px solid var(--amarelo);
+  border-radius: 12px;
 }
 
-h1 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-top: 16px; }
-h2 { font-size: clamp(2.4rem, 5vw, 3.2rem); }
-h3 { font-size: 1.6rem; }
+@media (min-width: 700px) {
+  #sobre {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 40px;
+  }
 
-section {
-  padding: 80px 0;
-  border-top: 1px solid var(--linha);
+  #sobre h2 { grid-column: 1 / -1; }
+  #sobre .foto { grid-row: 2 / span 2; width: 260px; height: 260px; }
+  #sobre p { margin-top: 0; }
 }
-
-p, li { color: var(--sub); }
-li { margin-bottom: 8px; }
-li::marker { color: var(--amarelo); }
 
 /* ========== BOTÕES ========== */
 .botao {
@@ -206,7 +236,7 @@ li::marker { color: var(--amarelo); }
   padding: 13px 26px;
   margin: 10px 10px 0 0;
   border: 1px solid var(--linha);
-  border-radius: 4px;
+  border-radius: 8px;
   color: var(--texto);
   font-weight: 700;
   text-decoration: none;
@@ -220,7 +250,7 @@ li::marker { color: var(--amarelo); }
   color: var(--fundo);
 }
 
-/* ========== PROJETOS EM COLUNAS ========== */
+/* ========== PROJETOS E CARDS ========== */
 #projetos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -234,6 +264,63 @@ li::marker { color: var(--amarelo); }
   border: 1px solid var(--linha);
   border-top: 3px solid var(--amarelo);
   padding: 28px;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.cartao:hover {
+  transform: translateY(-6px);
+  border-color: var(--amarelo);
+}
+
+.cartao > .botao {
+  margin-top: auto;
+  align-self: flex-start;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+
+.print {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--linha);
+  margin-bottom: 16px;
+}
+
+/* ========== JANELA DE DETALHES ========== */
+.modal {
+  width: min(640px, 92vw);
+  max-height: 88vh;
+  padding: 0;
+  background: var(--placa);
+  color: var(--texto);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+}
+
+.modal::backdrop { background: rgba(0, 0, 0, 0.8); }
+.modal-conteudo { padding: 28px; }
+
+.fechar {
+  float: right;
+  width: 40px;
+  height: 40px;
+  background: none;
+  color: var(--texto);
+  border: 1px solid var(--linha);
+  font-size: 1.4rem;
+  cursor: pointer;
 }
 
 dl { margin: 0; }
@@ -262,85 +349,24 @@ dd {
   color: var(--sub);
 }
 
-/* ========== FOTO E CAMPOS A PREENCHER ========== */
-.foto { width: 220px; border: 3px solid var(--amarelo); }
-
 .preencher {
   color: var(--texto);
   border: 1px dashed var(--amarelo);
   padding: 0 6px;
 }
 
-/* ========== SEM ANIMAÇÃO PARA QUEM PREFERIR ========== */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .topo > img { animation: none; }
-}
-
-/* ========== MENU FIXO ========== */
-nav.area {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  max-width: none;
-  padding: 18px max(24px, calc((100% - 1092px) / 2));
-  background: var(--fundo);
-}
-
-section {
-  scroll-margin-top: 80px;
-}
-
-/* ========== NOME NO MENU ========== */
-nav .marca {
-  margin-right: auto;
-  font: 700 1.5rem 'Barlow Condensed', Arial, sans-serif;
-}
-
-nav .marca span {
-  margin-left: 6px;
-  padding: 0 8px;
-  border: 2px solid var(--amarelo);
-  color: var(--amarelo);
-  font-size: 1rem;
-}
-
-nav .marca img {
-  vertical-align: middle;
-  margin: 0 8px 4px 0;
-}
-
-/* ========== MENU DESLIZÁVEL NO CELULAR ========== */
+/* ========== CELULAR ========== */
 @media (max-width: 768px) {
   nav.area {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
     gap: 10px 12px;
     padding: 12px 16px 0;
   }
 
-  nav .marca {
-    order: 1;
-    margin-right: 0;
-    font-size: 1.25rem;
-  }
-
-  nav .marca span {
-    font-size: 0.85rem;
-    padding: 0 5px;
-  }
-
-  .dropdown-idioma {
-    order: 2;
-  }
-
-  .botao-dropdown {
-    padding: 5px 8px;
-    font-size: 13px;
-    gap: 6px;
-  }
+  nav .marca { order: 1; margin-right: 0; font-size: 1.25rem; }
+  nav .marca span { font-size: 0.85rem; padding: 0 5px; }
+  .dropdown-idioma { order: 2; }
+  .botao-dropdown { padding: 5px 8px; font-size: 13px; gap: 6px; }
 
   .nav-links {
     order: 3;
@@ -348,44 +374,20 @@ nav .marca img {
     margin: 0 -16px;
     padding: 10px 16px 12px;
     border-top: 1px solid var(--linha);
-    display: flex;
-    flex-wrap: nowrap;
     gap: 18px;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
 
-  .nav-links::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-links a {
-    font-size: 0.92rem;
-    flex-shrink: 0;
-  }
-
-  section {
-    scroll-margin-top: 112px;
-  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a { font-size: 0.92rem; flex-shrink: 0; }
+  section { scroll-margin-top: 112px; }
 }
 
-/* ========== PRINT DOS PROJETOS ========== */
-.print {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: top;
-  border: 1px solid var(--linha);
-  margin-bottom: 16px;
+/* ========== SEM ANIMAÇÃO PARA QUEM PREFERIR ========== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .topo > img { animation: none; }
+  .cartao { transition: none; }
+  .cartao:hover { transform: none; }
 }
-/* ========== CARDS E JANELA DE DETALHES ========== */
-.cartao { display: flex; flex-direction: column; }
-.cartao > .botao { margin-top: auto; align-self: flex-start; background: none; font: inherit; cursor: pointer; }
-.tags { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
-.print { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--linha); margin-bottom: 16px; }
-.modal { width: min(640px, 92vw); max-height: 88vh; padding: 0; background: var(--placa); color: var(--texto); border: 1px solid var(--linha); }
-.modal::backdrop { background: rgba(0, 0, 0, 0.8); }
-.modal-conteudo { padding: 28px; }
-.fechar { float: right; width: 40px; height: 40px; background: none; color: var(--texto); border: 1px solid var(--linha); font-size: 1.4rem; cursor: pointer; }
