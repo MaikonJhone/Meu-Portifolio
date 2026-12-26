@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<!-- Para completar: busca class="preencher", cambia el texto y borra el <span>. -->
 <div class="faixa"></div>
 <nav class="area">
   <a class="marca" href="#"><img src="img/emblema.svg" alt="" width="32" height="32"> Maikon Santos <span>QA</span></a>
@@ -59,7 +58,7 @@
     <!-- Cuando tengas img/foto.jpg, quita las marcas de comentario de la línea de abajo -->
     <!-- <img class="foto" src="img/foto.jpg" alt="Maikon Santos"> -->
     <p>Soy Técnico en Calidad y trabajé en producción, realizando inspección de productos y registros de calidad. Hoy curso Ciencias de la Computación en UNIMAX y quiero aplicar esa mirada de inspección en Quality Assurance.</p>
-    <p>Elegí QA porque une lo que ya hacía —verificar estándares y registrar fallas— con lo que estoy aprendiendo en programación.</p>
+    <p>Elegí QA porque une lo que ya hacía, verificar estándares y registrar fallas, con lo que estoy aprendiendo en programación.</p>
   </section>
 
   <section id="experiencia">
@@ -69,7 +68,13 @@
       <li>Aplicación de sellador (sealer) en la línea de producción.</li>
       <li>Inspección de vehículos en la línea.</li>
     </ul>
-    <h3>Plastek, <span class="preencher">[COMPLETAR: período]</span></h3>
+    <h3>Brazul Transportes, 2025</h3>
+    <ul>
+      <li>Inspección detallada de vehículos en la recepción y el despacho para garantizar la carga.</li>
+      <li>Verificación física rigurosa y emisión de informes de discrepancias.</li>
+      <li>Seguimiento y control logístico de la flota en sistemas internos.</li>
+    </ul>
+    <h3>Plastek, 2024</h3>
     <ul>
       <li>Operación de máquinas de piezas plásticas.</li>
       <li>Inspección visual y muestreo cada hora.</li>
@@ -80,32 +85,47 @@
   <section id="projetos">
     <h2>Proyectos y pruebas</h2>
 
-    <article class="ficha">
-  <h3>Eureca (Fluxo Vital)</h3>
-  <img class="print" src="img/fluxo-vital.png" alt="Tela inicial do site do FLuxo Vital">
-  <p>Prototipo desarrollado en equipo, con maqueta y ESP32, para mostrar la ocupación de salas de espera en unidades de salud pública.</p>
-  <p>
-    <a href="https://fluxo-vital-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir el proyecto</a><br>
-    <a href="https://github.com/MaikonJhone/Eureca" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a>
-  </p>
-  <dl>
-    <dt>Mi parte</dt>
-    <dd>Front-end y back-end con JavaScript y Node.js</dd>
-    <dt>Pruebas web</dt>
-    <dd>Pantallas, botones, campos y navegación en computadora y celular. Un simulador (simulador.js) emuló el ESP32, enviando datos aleatorios al back-end.</dd>
-    <dt>Pruebas del equipo en el circuito</dt>
-    <dd>Los sensores se validaron primero en un prototipo pequeño y se volvieron a probar con cada nueva función (regresión).</dd>
-    <dt>Lo que encontró el equipo</dt>
-    <dd>Las figuras 3D no pesaban lo suficiente para mantener activado el sensor de presión. La lógica se adaptó para que el sensor funcionara como un botón de encendido y apagado.</dd>
-    <dt>Pendiente</dt>
-    <dd>En computadora, el menú fijo se superpone al contenido al desplazarse.</dd>
-  </dl>
-  <span class="selo pendente">Necesita ajuste</span>
-</article>
+    <article class="ficha cartao">
+      <h3>Eureca (Fluxo Vital)</h3>
+      <p>Prototipo en equipo con ESP32 para mostrar la ocupación de salas de espera en unidades de salud.</p>
+      <p class="tags"><span>JavaScript</span><span>Node.js</span><span>ESP32</span></p>
+      <button type="button" class="botao" data-abrir="modal-eureca">Ver detalles ↗</button>
+    </article>
+    <dialog id="modal-eureca" class="modal" aria-labelledby="titulo-eureca">
+      <div class="modal-conteudo">
+      <form method="dialog"><button class="fechar" aria-label="Cerrar">×</button></form>
+      <h3 id="titulo-eureca">Eureca (Fluxo Vital)</h3>
+      <dl>
+        <dt>Mi parte</dt>
+        <dd>Front-end y back-end con JavaScript y Node.js</dd>
+        <dt>Pruebas web</dt>
+        <dd>Pantallas, botones, campos y navegación en computadora y celular. Un simulador (simulador.js) emuló el ESP32, enviando datos aleatorios al back-end.</dd>
+        <dt>Pruebas del equipo en el circuito</dt>
+        <dd>Los sensores se validaron primero en un prototipo pequeño y se volvieron a probar con cada nueva función (regresión).</dd>
+        <dt>Lo que encontró el equipo</dt>
+        <dd>Las figuras 3D no pesaban lo suficiente para mantener activado el sensor de presión. La lógica se adaptó para que funcionara como un botón de encendido y apagado.</dd>
+        <dt>Pendiente</dt>
+        <dd>En computadora, el menú fijo se superpone al contenido al desplazarse.</dd>
+      </dl>
+      <span class="selo pendente">Necesita ajuste</span>
+      <p>
+        <a class="botao" href="https://fluxo-vital-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir el proyecto</a>
+        <a class="botao" href="https://github.com/MaikonJhone/Eureca" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+      </div>
+    </dialog>
 
-    <article class="ficha">
+    <article class="ficha cartao">
       <h3>Sitio de M.A Máquinas</h3>
-      <img class="print" src="img/ma-maquinas.jpeg" alt="Tela inicial do site da M.A Máquinas">
+      <img class="print" src="img/ma-maquinas.png" alt="Página de inicio del sitio de M.A Máquinas" onerror="this.remove()">
+      <p>Sitio institucional en HTML, CSS y JavaScript.</p>
+      <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
+      <button type="button" class="botao" data-abrir="modal-mamaquinas">Ver detalles ↗</button>
+    </article>
+    <dialog id="modal-mamaquinas" class="modal" aria-labelledby="titulo-mamaquinas">
+      <div class="modal-conteudo">
+      <form method="dialog"><button class="fechar" aria-label="Cerrar">×</button></form>
+      <h3 id="titulo-mamaquinas">Sitio de M.A Máquinas</h3>
       <p>Sitio institucional en HTML, CSS y JavaScript. <a href="https://mamaquinas.maikonsantos.dev" target="_blank" rel="noopener noreferrer">Abrir sitio</a></p>
       <dl>
         <dt>Dónde probé</dt>
@@ -116,35 +136,72 @@
         <dd>Todas las pruebas aprobadas; sin fallas</dd>
       </dl>
       <span class="selo">Aprobado</span>
-    </article>
+      </div>
+    </dialog>
 
-    <article class="ficha">
+    <article class="ficha cartao">
       <h3>HortFrut</h3>
       <p>Tienda en línea de frutas y verduras con Java, Spring Boot, Thymeleaf y MySQL.</p>
-      <span class="selo pendente">En desarrollo</span>
+      <p class="tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span></p>
+      <button type="button" class="botao" data-abrir="modal-hortfrut">Ver detalles ↗</button>
     </article>
+    <dialog id="modal-hortfrut" class="modal" aria-labelledby="titulo-hortfrut">
+      <div class="modal-conteudo">
+      <form method="dialog"><button class="fechar" aria-label="Cerrar">×</button></form>
+      <h3 id="titulo-hortfrut">HortFrut</h3>
+      <p>Tienda en línea de frutas y verduras con Java, Spring Boot, Thymeleaf y MySQL.</p>
+      <span class="selo pendente">En desarrollo</span>
+      </div>
+    </dialog>
 
     <!-- En los tres siguientes, cambia el href por el enlace de cada repositorio -->
-    <article class="ficha">
+    <article class="ficha cartao">
       <h3>Control de gastos</h3>
+      <p>Programa en Python que registra los gastos del día o de la semana y suma el total.</p>
+      <p class="tags"><span>Python</span></p>
+      <button type="button" class="botao" data-abrir="modal-gastos">Ver detalles ↗</button>
+    </article>
+    <dialog id="modal-gastos" class="modal" aria-labelledby="titulo-gastos">
+      <div class="modal-conteudo">
+      <form method="dialog"><button class="fechar" aria-label="Cerrar">×</button></form>
+      <h3 id="titulo-gastos">Control de gastos</h3>
       <p>Programa en Python que registra los gastos del día o de la semana y suma el total.</p>
       <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a></p>
       <span class="selo pendente">Por probar</span>
-    </article>
+      </div>
+    </dialog>
 
-    <article class="ficha">
+    <article class="ficha cartao">
       <h3>Sistema de turnos</h3>
+      <p>Proyecto en Python. <span class="preencher">[COMPLETAR: qué hace]</span></p>
+      <p class="tags"><span>Python</span></p>
+      <button type="button" class="botao" data-abrir="modal-turno">Ver detalles ↗</button>
+    </article>
+    <dialog id="modal-turno" class="modal" aria-labelledby="titulo-turno">
+      <div class="modal-conteudo">
+      <form method="dialog"><button class="fechar" aria-label="Cerrar">×</button></form>
+      <h3 id="titulo-turno">Sistema de turnos</h3>
       <p>Proyecto en Python. <span class="preencher">[COMPLETAR: qué hace]</span></p>
       <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a></p>
       <span class="selo pendente">Por probar</span>
-    </article>
+      </div>
+    </dialog>
 
-    <article class="ficha">
+    <article class="ficha cartao">
       <h3>Doceira</h3>
+      <p>Proyecto en HTML. <span class="preencher">[COMPLETAR: qué hace]</span></p>
+      <p class="tags"><span>HTML</span></p>
+      <button type="button" class="botao" data-abrir="modal-doceira">Ver detalles ↗</button>
+    </article>
+    <dialog id="modal-doceira" class="modal" aria-labelledby="titulo-doceira">
+      <div class="modal-conteudo">
+      <form method="dialog"><button class="fechar" aria-label="Cerrar">×</button></form>
+      <h3 id="titulo-doceira">Doceira</h3>
       <p>Proyecto en HTML. <span class="preencher">[COMPLETAR: qué hace]</span></p>
       <p><a href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">Ver código en GitHub</a></p>
       <span class="selo pendente">Por probar</span>
-    </article>
+      </div>
+    </dialog>
   </section>
 
   <section id="formacao">
@@ -158,7 +215,6 @@
 
   <section id="contato">
     <h2>Contacto</h2>
-    <!-- WhatsApp: reemplaza SEUNUMERO por código de área + número, solo dígitos -->
     <a class="botao cheio" href="mailto:maikon.devops@gmail.com">Correo</a>
     <a class="botao" href="https://www.linkedin.com/in/maikonsantos-dev" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a class="botao" href="https://github.com/MaikonJhone" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -183,6 +239,14 @@
       }
     });
   }
+</script>
+<script>
+  document.querySelectorAll('[data-abrir]').forEach((botao) => {
+    botao.addEventListener('click', () => document.getElementById(botao.dataset.abrir).showModal());
+  });
+  document.querySelectorAll('.modal').forEach((modal) => {
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+  });
 </script>
 </body>
 </html>

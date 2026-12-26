@@ -380,3 +380,12 @@ nav .marca img {
   border: 1px solid var(--linha);
   margin-bottom: 16px;
 }
+/* ========== CARDS E JANELA DE DETALHES ========== */
+.cartao { display: flex; flex-direction: column; }
+.cartao > .botao { margin-top: auto; align-self: flex-start; background: none; font: inherit; cursor: pointer; }
+.tags { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+.print { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--linha); margin-bottom: 16px; }
+.modal { width: min(640px, 92vw); max-height: 88vh; padding: 0; background: var(--placa); color: var(--texto); border: 1px solid var(--linha); }
+.modal::backdrop { background: rgba(0, 0, 0, 0.8); }
+.modal-conteudo { padding: 28px; }
+.fechar { float: right; width: 40px; height: 40px; background: none; color: var(--texto); border: 1px solid var(--linha); font-size: 1.4rem; cursor: pointer; }
